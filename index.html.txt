@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador de Autómata Finito</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .container {
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    input {
+        padding: 10px;
+        width: 200px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: none;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .resultado {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .pasos {
+        margin-top: 15px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Sistema de Seguridad</h1>
+    <p>Regla: La cadena debe empezar con <b>1</b> y terminar en <b>0</b>.</p>
+
+    <input type="text" id="cadena" placeholder="Ej: 1010">
+    <br>
+    <button onclick="validar()">Validar</button>
+
+    <div class="resultado" id="resultado"></div>
+    <div class="pasos" id="pasos"></div>
+</div>
+
+<script>
+function validar() {
+    let cadena = document.getElementById("cadena").value;
+    let estado = "q0";
+    let pasosTexto = "Estado inicial: q0<br>";
+
+    if (!/^[01]+$/.test(cadena)) {
+        document.getElementById("resultado").innerHTML = "❌ Solo se permiten 0 y 1";
+        document.getElementById("pasos").innerHTML = "";
+        return;
+    }
+
+    for (let i = 0; i < cadena.length; i++) {
+        let simbolo = cadena[i];
+
+        if (estado === "q0") {
+            if (simbolo === "1") {
+                estado = "q1";
+            } else {
+                estado = "dead";
+            }
+        }
+        else if (estado === "q1") {
+            if (simbolo === "0") {
+                estado = "q2";
+            } else {
+                estado = "q1";
+            }
+        }
+        else if (estado === "q2") {
+            if (simbolo === "0") {
+                estado = "q2";
+            } else {
+                estado = "q1";
+            }
+        }
+
+        pasosTexto += "Lee '" + simbolo + "' → va a " + estado + "<br>";
+    }
+
+    if (estado === "q2") {
+        document.getElementById("resultado").innerHTML = "✅ ACCESO CONCEDIDO";
+    } else {
+        document.getElementById("resultado").innerHTML = "❌ ACCESO DENEGADO";
+    }
+
+    document.getElementById("pasos").innerHTML = pasosTexto;
+}
+</script>
+
+</body>
+</html>
